@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyrielle Marfaing — RH & Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Variables ─── */
+    :root {
+      --cream:   #FAF7F2;
+      --beige:   #E8DDD0;
+      --sand:    #C9B99A;
+      --gold:    #B89C6E;
+      --gold-lt: #D4B98A;
+      --black:   #0F0F0F;
+      --dark:    #1E1A14;
+      --dark-mid:#2A2318;
+      --charcoal:#2C2C2C;
+      --gray:    #7A7A7A;
+      --white:   #FFFFFF;
+      --serif:   'Cormorant Garamond', Georgia, serif;
+      --sans:    'Raleway', sans-serif;
+      --ease:    cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── Utilities ─── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 32px; }
+    .section-label {
+      font-family: var(--sans);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      color: var(--black);
+    }
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border: 1px solid currentColor;
+      transition: background .3s var(--ease), color .3s var(--ease);
+      cursor: pointer;
+      background: transparent;
+    }
+    .btn-dark {
+      color: var(--white);
+      border-color: var(--white);
+    }
+    .btn-dark:hover { background: var(--white); color: var(--black); }
+    .btn-gold {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    .btn-gold:hover { background: var(--gold); color: var(--white); }
+
+    /* ─── Reveal animation ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ════════════════════════════════════
+       NAV
+    ════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 0;
+      transition: background .4s var(--ease), padding .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    nav.scrolled {
+      background: rgba(30,26,20,.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      box-shadow: 0 1px 0 rgba(255,255,255,.06);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: .06em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 40px;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.72);
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+    .nav-links a.active { color: var(--white); }
+    .nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-burger span { width: 24px; height: 1px; background: var(--white); transition: .3s; }
+
+    /* ════════════════════════════════════
+       HERO
+    ════════════════════════════════════ */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      background: var(--dark);
+    }
+    /* Left pane — text */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(40px, 8vw, 100px) clamp(32px, 5vw, 72px) clamp(60px, 10vh, 100px);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(184,156,110,.25) 40%, rgba(184,156,110,.25) 60%, transparent);
+    }
+    /* Right pane — photo */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    /* subtle dark vignette on photo edges */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(30,26,20,.55) 0%, transparent 30%),
+                  linear-gradient(to bottom, rgba(30,26,20,.3) 0%, transparent 20%);
+      z-index: 1;
+    }
+    .hero-content {
+      /* kept for JS compatibility */
+    }
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: .6rem;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 1.8vw, 1.4rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--sand);
+      margin-bottom: 1.6rem;
+    }
+    .hero-subtitle {
+      font-family: var(--sans);
+      font-size: .8rem;
+      font-weight: 300;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 3rem;
+      line-height: 1.85;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      right: 48px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-scroll span {
+      font-family: var(--sans);
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      writing-mode: vertical-lr;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.4), transparent);
+      animation: scrollLine 1.6s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { opacity: .4; transform: scaleY(1); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    /* ════════════════════════════════════
+       TAGLINE BAR
+    ════════════════════════════════════ */
+    .tagline-bar {
+      background: var(--dark-mid);
+      padding: 28px 0;
+      overflow: hidden;
+    }
+    .tagline-track {
+      display: flex;
+      gap: 80px;
+      white-space: nowrap;
+      animation: ticker 20s linear infinite;
+    }
+    .tagline-track span {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--sand);
+      letter-spacing: .06em;
+    }
+    .tagline-track .dot {
+      color: var(--gold);
+      font-style: normal;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ════════════════════════════════════
+       SECTION: HISTOIRE
+    ════════════════════════════════════ */
+    #histoire {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--cream);
+    }
+    .histoire-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .histoire-text p {
+      font-size: .9rem;
+      line-height: 1.95;
+      color: var(--charcoal);
+      margin-bottom: 1.2rem;
+    }
+    .histoire-text p:last-child { margin-bottom: 0; }
+    .histoire-photo-wrap {
+      position: relative;
+    }
+    .histoire-photo {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: center 25%;
+      image-rendering: auto;
+    }
+    .histoire-photo-frame {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      bottom: 20px;
+      left: 20px;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .histoire-quote {
+      margin-top: 2.5rem;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--gold);
+    }
+    .histoire-quote p {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1.7;
+      margin-bottom: 0 !important;
+    }
+
+    /* Timeline */
+    .timeline {
+      margin-top: 80px;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--beige);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+    .timeline-left { text-align: right; padding-right: 32px; }
+    .timeline-right { padding-left: 32px; }
+    .timeline-year {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--gold);
+      display: block;
+      margin-bottom: .3rem;
+    }
+    .timeline-event {
+      font-family: var(--sans);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: .5rem;
+      display: block;
+    }
+    .timeline-desc {
+      font-size: .85rem;
+      line-height: 1.75;
+      color: var(--gray);
+    }
+
+    /* ════════════════════════════════════
+       SECTION: POURQUOI L'HOSPITALITY
+    ════════════════════════════════════ */
+    #hospitality {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--dark);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #hospitality::before {
+      content: 'HOSPITALITY';
+      position: absolute;
+      font-family: var(--serif);
+      font-size: clamp(80px, 18vw, 200px);
+      font-weight: 300;
+      color: rgba(255,255,255,.025);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    #hospitality .section-title { color: var(--white); }
+    .hosp-intro {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--sand);
+      line-height: 1.6;
+      max-width: 100%;
+      margin: 2rem 0 4rem;
+    }
+    .hosp-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .hosp-pillar {
+      background: rgba(255,255,255,.04);
+      padding: 48px 36px;
+      border: 1px solid rgba(255,255,255,.07);
+      transition: background .3s var(--ease), border-color .3s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .hosp-pillar:hover {
+      background: rgba(184,156,110,.08);
+      border-color: rgba(184,156,110,.3);
+    }
+    .hosp-pillar-num {
+      font-family: var(--serif);
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(184,156,110,.2);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .hosp-pillar h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .hosp-pillar p {
+      font-size: .82rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,.55);
+    }
+
+    /* ════════════════════════════════════
+       SECTION: EXPÉRIENCES
+    ════════════════════════════════════ */
+    #experiences {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--cream);
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+    .exp-card {
+      background: var(--white);
+      padding: 48px 40px;
+      border: 1px solid var(--beige);
+      transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      width: 0;
+      background: var(--gold);
+      transition: width .4s var(--ease);
+    }
+    .exp-card:hover { border-color: var(--beige); box-shadow: 0 20px 60px rgba(0,0,0,.07); }
+    .exp-card:hover::after { width: 100%; }
+    .exp-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .exp-year {
+      font-family: var(--sans);
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .exp-company {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.2;
+      margin-bottom: .4rem;
+    }
+    .exp-role {
+      font-family: var(--sans);
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    .exp-missions {
+      margin-bottom: 2rem;
+    }
+    .exp-missions li {
+      font-size: .82rem;
+      line-height: 1.75;
+      color: var(--charcoal);
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: .5rem;
+    }
+    .exp-missions li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .exp-tag {
+      font-family: var(--sans);
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--beige);
+      padding: 5px 12px;
+      background: var(--cream);
+    }
+    .exp-card-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .exp-insight {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1.7;
+      padding: 28px;
+      border: 1px solid var(--beige);
+      background: var(--cream);
+      margin-top: 1.5rem;
+    }
+
+    /* ════════════════════════════════════
+       SECTION: COMPÉTENCES
+    ════════════════════════════════════ */
+    #competences {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--beige);
+    }
+    .comp-header { text-align: center; margin-bottom: 72px; }
+    .comp-header .divider { margin: 1.5rem auto; }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .comp-card {
+      background: var(--white);
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,.06);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .comp-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,.08); }
+    .comp-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .comp-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: .6rem;
+    }
+    .comp-proof {
+      font-size: .75rem;
+      line-height: 1.65;
+      color: var(--gray);
+    }
+    .comp-bar {
+      margin-top: 1rem;
+      height: 2px;
+      background: var(--beige);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .comp-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0;
+      transition: width 1.2s var(--ease);
+      border-radius: 999px;
+    }
+
+    /* Outils */
+    .tools-section {
+      margin-top: 64px;
+      text-align: center;
+    }
+    .tools-section h3 {
+      font-family: var(--sans);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .tool-pill {
+      font-family: var(--sans);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      color: var(--charcoal);
+      border: 1px solid var(--sand);
+      padding: 8px 20px;
+      background: var(--white);
+    }
+
+    /* ════════════════════════════════════
+       SECTION: APPRENTISSAGES / RÉFLEXIONS
+    ════════════════════════════════════ */
+    #apprentissages {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--cream);
+    }
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+    }
+    .learning-card {
+      padding: 40px 32px;
+      border: 1px solid var(--beige);
+    }
+    .learning-card.success { border-top: 3px solid var(--gold); }
+    .learning-card.challenge { border-top: 3px solid var(--charcoal); }
+    .learning-card.insight { border-top: 3px solid var(--sand); }
+    .learning-type {
+      font-family: var(--sans);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .learning-card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    .learning-card p {
+      font-size: .83rem;
+      line-height: 1.85;
+      color: var(--charcoal);
+    }
+
+    /* ════════════════════════════════════
+       SECTION: PREUVES & RÉALISATIONS
+    ════════════════════════════════════ */
+    #preuves {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--dark);
+      color: var(--white);
+    }
+    #preuves .section-title { color: var(--white); }
+    .preuves-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+    .preuve-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      cursor: pointer;
+    }
+    .preuve-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s var(--ease), opacity .4s var(--ease);
+      opacity: .7;
+    }
+    .preuve-card:hover img { transform: scale(1.05); opacity: .5; }
+    .preuve-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 60%);
+    }
+    .preuve-label {
+      font-family: var(--sans);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: .4rem;
+    }
+    .preuve-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .preuve-no-img {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 32px;
+      text-align: center;
+    }
+    .preuve-no-img .icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: .4; }
+
+    /* ════════════════════════════════════
+       SECTION: PROJET PROFESSIONNEL
+    ════════════════════════════════════ */
+    #projet {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--cream);
+    }
+    .projet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .projet-text p {
+      font-family: var(--sans);
+      font-size: .9rem;
+      font-weight: 300;
+      line-height: 1.95;
+      color: var(--charcoal);
+      margin-bottom: 1.2rem;
+    }
+    .projet-frise {
+      position: relative;
+      margin-top: 2rem;
+    }
+    .frise-track {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+    }
+    .frise-track::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 20px;
+      height: 1px;
+      background: var(--beige);
+    }
+    .frise-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding-top: 0;
+    }
+    .frise-dot {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .frise-dot.active { background: var(--gold); color: var(--white); }
+    .frise-step-label {
+      font-family: var(--sans);
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: .3rem;
+    }
+    .frise-step-detail {
+      font-size: .73rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .projet-ambition {
+      margin-top: 3rem;
+      padding: 36px;
+      border: 1px solid var(--gold);
+      background: rgba(184,156,110,.04);
+    }
+    .projet-ambition p {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--charcoal);
+      margin-bottom: 0 !important;
+    }
+    .projet-details h3 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 1.2rem;
+    }
+    .projet-detail-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 1.5rem;
+    }
+    .projet-detail-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .projet-detail-body h4 {
+      font-family: var(--sans);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .3rem;
+    }
+    .projet-detail-body p {
+      font-size: .83rem;
+      line-height: 1.7;
+      color: var(--charcoal);
+      margin-bottom: 0 !important;
+    }
+
+    /* ════════════════════════════════════
+       SECTION: CONTACT
+    ════════════════════════════════════ */
+    #contact {
+      padding: clamp(80px, 12vw, 140px) 0;
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+    }
+    #contact .section-label { color: var(--gold); }
+    #contact .section-title { color: var(--white); }
+    .contact-tagline {
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--sand);
+      margin: 1.5rem auto 4rem;
+      max-width: 100%;
+      line-height: 1.7;
+    }
+    .contact-items {
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .6rem;
+    }
+    .contact-item-label {
+      font-family: var(--sans);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .contact-item-value {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--white);
+      transition: color .25s;
+    }
+    .contact-item-value:hover { color: var(--gold-lt); }
+    .contact-divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(255,255,255,.1);
+      margin: auto 0;
+    }
+    .contact-cta {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-outline-white {
+      color: var(--white);
+      border-color: rgba(255,255,255,.3);
+    }
+    .btn-outline-white:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+
+    /* ════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════ */
+    footer {
+      background: var(--dark-mid);
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: rgba(255,255,255,.4);
+    }
+    .footer-copy {
+      font-family: var(--sans);
+      font-size: .65rem;
+      letter-spacing: .12em;
+      color: rgba(255,255,255,.25);
+    }
+
+    /* ════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════ */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { justify-content: center; padding: 120px 32px 60px; }
+      .hero-left::after { display: none; }
+      .hero-right { display: none; }
+      .histoire-grid { grid-template-columns: 1fr; }
+      .histoire-photo-wrap { order: -1; max-width: 380px; margin: 0 auto; }
+      .histoire-photo-frame { display: none; }
+      .timeline::before { left: 12px; transform: none; }
+      .timeline-item { grid-template-columns: 1fr; padding-left: 36px; }
+      .timeline-dot { left: 12px; transform: none; }
+      .timeline-left { text-align: left; padding-right: 0; }
+      .timeline-right { padding-left: 0; }
+      .hosp-pillars { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .exp-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+      .comp-grid { grid-template-columns: repeat(2, 1fr); }
+      .learning-grid { grid-template-columns: 1fr; }
+      .preuves-grid { grid-template-columns: 1fr 1fr; }
+      .projet-grid { grid-template-columns: 1fr; }
+      .contact-items { gap: 32px; }
+      .contact-divider { display: none; }
+      .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        background: rgba(15,15,15,.97);
+        justify-content: center;
+        align-items: center;
+        gap: 36px;
+        z-index: 99;
+      }
+      .nav-links.open a { font-size: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .preuves-grid { grid-template-columns: 1fr; }
+      .comp-grid { grid-template-columns: 1fr 1fr; }
+      .frise-track { flex-direction: column; gap: 32px; }
+      .frise-track::before { display: none; }
+      .hero-actions .btn { width: 100%; text-align: center; }
+    }
+
+    /* ─── Lightbox ─── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.92);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px; right: 32px;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      opacity: .6;
+      transition: opacity .2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">Cyrielle Marfaing</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#histoire">Parcours</a></li>
+      <li><a href="#hospitality">Hospitality</a></li>
+      <li><a href="#experiences">Expériences</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#apprentissages">Réflexions</a></li>
+      <li><a href="#projet">Projet</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <!-- Left: text -->
+  <div class="hero-left hero-content">
+    <p class="hero-eyebrow reveal">RH · Hospitality · Excellence du service</p>
+    <h1 class="hero-name reveal reveal-delay-1">Cyrielle<br>Marfaing</h1>
+    <p class="hero-title reveal reveal-delay-2">Future professionnelle RH spécialisée dans l'Hospitality</p>
+    <p class="hero-subtitle reveal reveal-delay-3">Du terrain opérationnel à la gestion des talents :<br>un parcours construit au cœur des métiers du service.</p>
+    <div class="hero-actions reveal reveal-delay-4">
+      <a href="#histoire" class="btn btn-dark">Découvrir mon parcours</a>
+      <a href="Cyrielle MARFAING - CV ALTERNANCE 2026.pdf" download class="btn btn-dark">Télécharger mon CV</a>
+      <a href="#contact" class="btn" style="color:var(--gold-lt);border-color:var(--gold-lt)">Me contacter</a>
+    </div>
+  </div>
+  <!-- Right: photo -->
+  <div class="hero-right">
+    <img src="Portrait professionnel en studio.png" alt="Cyrielle Marfaing" class="hero-photo" />
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── TAGLINE TICKER ─── -->
+<div class="tagline-bar" aria-hidden="true">
+  <div class="tagline-track">
+    <span>L'humain au service de l'excellence opérationnelle</span>
+    <span class="dot">✦</span>
+    <span>Hospitality & Ressources Humaines</span>
+    <span class="dot">✦</span>
+    <span>Du terrain à la stratégie RH</span>
+    <span class="dot">✦</span>
+    <span>Valoriser le capital humain</span>
+    <span class="dot">✦</span>
+    <span>L'humain au service de l'excellence opérationnelle</span>
+    <span class="dot">✦</span>
+    <span>Hospitality & Ressources Humaines</span>
+    <span class="dot">✦</span>
+    <span>Du terrain à la stratégie RH</span>
+    <span class="dot">✦</span>
+    <span>Valoriser le capital humain</span>
+    <span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ─── HISTOIRE ─── -->
+<section id="histoire">
+  <div class="container">
+    <div class="histoire-grid">
+      <div class="histoire-text">
+        <span class="section-label reveal">Mon histoire</span>
+        <h2 class="section-title reveal reveal-delay-1">Un parcours<br>construit<br><em>avec intention</em></h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">J'ai intégré le BUT GEA à l'IUT de Paris Rives de Seine avec une conviction : les Ressources Humaines étaient le domaine dans lequel je voulais évoluer. Mais sans encore savoir précisément dans quel univers.</p>
+        <p class="reveal reveal-delay-2">C'est à travers mes premières expériences professionnelles — d'abord en restauration à La Baule, puis progressivement au sein de groupes hôteliers — que j'ai découvert quelque chose d'essentiel : la RH prend toute sa valeur quand elle s'inscrit dans un environnement où l'excellence du service est une culture, pas une contrainte.</p>
+        <p class="reveal reveal-delay-2">Chaque stage, chaque mission m'a un peu plus confortée dans ce projet : devenir une professionnelle RH spécialisée dans l'hôtellerie-restauration et l'hospitality premium.</p>
+        <div class="histoire-quote reveal reveal-delay-3">
+          <p>« Je ne cherche pas simplement un métier. Je construis une trajectoire où la gestion des talents rencontre l'exigence du service. »</p>
+        </div>
+      </div>
+      <div class="histoire-photo-wrap reveal reveal-delay-2">
+        <img src="photo d'accueil.webp" alt="Cyrielle Marfaing" class="histoire-photo" />
+        <div class="histoire-photo-frame"></div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <span class="timeline-year">2023</span>
+          <span class="timeline-event">Baccalauréat & premiers pas</span>
+          <p class="timeline-desc">Obtention du Baccalauréat général (Maths & LLCER) au Lycée Richelieu. Première expérience opérationnelle en restauration à La Baule — découverte du sens du service.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-right"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-left"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-right">
+          <span class="timeline-year">2023–2024</span>
+          <span class="timeline-event">BUT GEA & premier stage RH</span>
+          <p class="timeline-desc">Entrée à l'IUT de Paris Rives de Seine. Stage de découverte RH chez Imerys SA — premier contact avec la paie, le droit social et les processus RH d'un grand groupe.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <span class="timeline-year">Juil. 2024</span>
+          <span class="timeline-event">Management — Jeux Olympiques</span>
+          <p class="timeline-desc">Manager vente pour Sodexo Live au Stade Roland Garros durant Paris 2024. Encadrement d'équipe en contexte de forte pression opérationnelle.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-right"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-left"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-right">
+          <span class="timeline-year">Jan.–Mars 2025</span>
+          <span class="timeline-event">Stage RH en hôtellerie 4★</span>
+          <p class="timeline-desc">Assistante RRH au Groupe SEIH (groupement d'hôtels 4 étoiles) — recrutement, administration du personnel, conformité juridique. Confirmation de ma vocation pour l'hospitality.</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-left">
+          <span class="timeline-year">Avr.–Août 2026</span>
+          <span class="timeline-event">Stage long — Panorama Hospitality</span>
+          <p class="timeline-desc">Administration du personnel et paie au Panorama Hospitality Group — gestion complète du cycle employé, communication RH, projets transversaux.</p>
+        </div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-right"></div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-left"></div>
+        <div class="timeline-dot" style="background:var(--gold-lt);box-shadow:0 0 0 4px rgba(184,156,110,.2)"></div>
+        <div class="timeline-right">
+          <span class="timeline-year">Sept. 2026</span>
+          <span class="timeline-event">Master MDRH — ICP Paris</span>
+          <p class="timeline-desc">Admission en Master Manager du Développement des Ressources Humaines à l'Institut Catholique de Paris. Alternance recherchée dans l'hospitality premium.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOSPITALITY ─── -->
+<section id="hospitality">
+  <div class="container">
+    <span class="section-label reveal">Ma conviction</span>
+    <h2 class="section-title reveal reveal-delay-1">Pourquoi<br><em>l'Hospitality ?</em></h2>
+    <p class="hosp-intro reveal reveal-delay-2">L'hôtellerie-restauration n'est pas un secteur parmi d'autres pour moi. C'est un univers où la performance humaine est visible, immédiate, et où la qualité du service dépend entièrement de la qualité de la gestion des femmes et des hommes qui le portent.</p>
+    <div class="hosp-pillars">
+      <div class="hosp-pillar reveal">
+        <div class="hosp-pillar-num">01</div>
+        <h3>L'excellence comme standard</h3>
+        <p>Dans l'hôtellerie premium, la médiocrité n'est pas une option. Chaque collaborateur porte l'image d'une maison. La RH y devient un vecteur direct de l'expérience client — ce qui donne du sens à chaque décision de recrutement, chaque action de formation, chaque moment d'intégration.</p>
+      </div>
+      <div class="hosp-pillar reveal reveal-delay-1">
+        <div class="hosp-pillar-num">02</div>
+        <h3>Le terrain comme école</h3>
+        <p>Mes expériences opérationnelles — en restauration, aux Jeux Olympiques, en hôtellerie — m'ont donné une compréhension réelle des contraintes du terrain. Je connais la pression d'un service, le poids d'un planning, la valeur d'une équipe soudée. Cette lecture me rend plus pertinente côté RH.</p>
+      </div>
+      <div class="hosp-pillar reveal reveal-delay-2">
+        <div class="hosp-pillar-num">03</div>
+        <h3>L'humain comme priorité</h3>
+        <p>Dans les établissements d'excellence, les équipes sont le produit. Attirer, fidéliser, développer les talents dans ce secteur exigeant est un défi RH passionnant — et c'est précisément là que je veux exercer mes compétences et bâtir ma légitimité professionnelle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPÉRIENCES ─── -->
+<section id="experiences">
+  <div class="container">
+    <span class="section-label reveal">Mes expériences clés</span>
+    <h2 class="section-title reveal reveal-delay-1">Des missions qui<br><em>ont tout construit</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="exp-grid">
+
+      <!-- Panorama - featured -->
+      <div class="exp-card featured reveal">
+        <div>
+          <span class="exp-year">Avr. 2026 — Août 2026 · Stage de fin d'études</span>
+          <h3 class="exp-company">Panorama<br>Hospitality Group</h3>
+          <p class="exp-role">Stagiaire Administration du Personnel & Paie · Paris 9e</p>
+          <ul class="exp-missions">
+            <li>Gestion des embauches : extras, CDD et CDI — DPAE, dossiers, suivi URSSAF</li>
+            <li>Coordination du parcours d'intégration et organisation des journées onboarding</li>
+            <li>Saisie et contrôle des éléments variables de paie via Nibelis</li>
+            <li>Vérification des bulletins de paie et suivi des effectifs opérationnels</li>
+            <li>Gestion et suivi des primes de cooptation</li>
+            <li>Participation aux projets de communication RH et rédaction d'une chronique RH mensuelle</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Paie</span>
+            <span class="exp-tag">Administration du personnel</span>
+            <span class="exp-tag">Onboarding</span>
+            <span class="exp-tag">Nibelis</span>
+            <span class="exp-tag">Communication RH</span>
+            <span class="exp-tag">Hôtellerie</span>
+          </div>
+        </div>
+        <div class="exp-card-right">
+          <p style="font-size:.82rem;line-height:1.85;color:var(--charcoal)">Panorama Hospitality Group est un acteur incontournable de la restauration et de l'événementiel premium en France. Ce stage de fin d'études m'a permis de couvrir l'intégralité du cycle de vie collaborateur dans un environnement dynamique, multiculturel et exigeant.</p>
+          <div class="exp-insight">
+            « Ce stage m'a confirmé que la RH dans l'hospitality n'est pas seulement administrative — c'est une fonction stratégique qui impacte directement la qualité de service et l'expérience collaborateur. »
+          </div>
+        </div>
+      </div>
+
+      <!-- SEIH -->
+      <div class="exp-card reveal">
+        <span class="exp-year">Jan. — Mars 2025 · Stage</span>
+        <h3 class="exp-company">Groupe SEIH</h3>
+        <p class="exp-role">Stagiaire Assistante RRH · Hôtellerie 4★ · Paris 8e</p>
+        <ul class="exp-missions">
+          <li>Recrutement multicanal : sourcing Indeed & Journal des Palaces, préqualifications, coordination entretiens</li>
+          <li>Rédaction de contrats d'extras et DUE, suivi réglementaire</li>
+          <li>Suivi des éléments variables de paie et gestion des primes</li>
+          <li>Gestion des autorisations de travail et conformité juridique</li>
+          <li>Contribution à l'optimisation des processus RH</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Recrutement</span>
+          <span class="exp-tag">Droit social</span>
+          <span class="exp-tag">Hôtellerie 4★</span>
+          <span class="exp-tag">Journal des Palaces</span>
+        </div>
+      </div>
+
+      <!-- Sodexo Live JO -->
+      <div class="exp-card reveal reveal-delay-1">
+        <span class="exp-year">Juillet 2024 · Événementiel</span>
+        <h3 class="exp-company">Sodexo Live<br><small style="font-size:.65em;font-weight:300">Jeux Olympiques Paris 2024</small></h3>
+        <p class="exp-role">Manager Vente · Stade Roland Garros</p>
+        <ul class="exp-missions">
+          <li>Encadrement d'une équipe de 5 collaborateurs en contexte de forte intensité opérationnelle</li>
+          <li>Gestion des flux, supervision des ventes</li>
+          <li>Responsabilité de la clôture comptable</li>
+          <li>Gestion des situations conflictuelles et maintien de la qualité de service</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Management</span>
+          <span class="exp-tag">Gestion d'équipe</span>
+          <span class="exp-tag">Haute pression</span>
+          <span class="exp-tag">JO Paris 2024</span>
+        </div>
+      </div>
+
+      <!-- Imerys -->
+      <div class="exp-card reveal">
+        <span class="exp-year">Mars 2024 · Stage de découverte</span>
+        <h3 class="exp-company">Imerys SA</h3>
+        <p class="exp-role">Stagiaire RH · Paris 15e</p>
+        <ul class="exp-missions">
+          <li>Découverte des fonctions RH d'un groupe industriel international</li>
+          <li>Participation à la gestion de la paie</li>
+          <li>Traduction de documents RH à destination des managers</li>
+          <li>Participation à une réunion du Comité d'Entreprise Européen (CEE)</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">RH Généraliste</span>
+          <span class="exp-tag">Paie</span>
+          <span class="exp-tag">CEE</span>
+          <span class="exp-tag">International</span>
+        </div>
+      </div>
+
+      <!-- Restauration -->
+      <div class="exp-card reveal reveal-delay-1">
+        <span class="exp-year">Juillet 2023 · Expérience terrain</span>
+        <h3 class="exp-company">AR Poul Gwen</h3>
+        <p class="exp-role">Serveuse & Runneuse · La Baule-Escoublac</p>
+        <ul class="exp-missions">
+          <li>Service en salle dans un restaurant de bord de mer</li>
+          <li>Gestion de la relation client en contexte de forte activité saisonnière</li>
+          <li>Réactivité, travail en équipe, sens du détail</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Restauration</span>
+          <span class="exp-tag">Relation client</span>
+          <span class="exp-tag">Esprit d'équipe</span>
+          <span class="exp-tag">Terrain</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPÉTENCES ─── -->
+<section id="competences">
+  <div class="container">
+    <div class="comp-header">
+      <span class="section-label reveal">Mes compétences</span>
+      <h2 class="section-title reveal reveal-delay-1">Des savoir-faire<br><em>ancrés dans le réel</em></h2>
+      <div class="divider reveal reveal-delay-2"></div>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card reveal">
+        <span class="comp-icon">🎯</span>
+        <h3 class="comp-name">Recrutement</h3>
+        <p class="comp-proof">Sourcing multicanal (Indeed, Journal des Palaces), préqualifications et coordination des entretiens — Groupe SEIH</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="comp-card reveal reveal-delay-1">
+        <span class="comp-icon">📋</span>
+        <h3 class="comp-name">Administration RH</h3>
+        <p class="comp-proof">Gestion complète du cycle collaborateur (DPAE, contrats, dossiers, conformité) — Panorama Hospitality Group</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="92"></div></div>
+      </div>
+      <div class="comp-card reveal reveal-delay-2">
+        <span class="comp-icon">💰</span>
+        <h3 class="comp-name">Paie & éléments variables</h3>
+        <p class="comp-proof">Saisie, contrôle des bulletins et gestion des primes via Nibelis — Panorama & SEIH</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="78"></div></div>
+      </div>
+      <div class="comp-card reveal reveal-delay-3">
+        <span class="comp-icon">🤝</span>
+        <h3 class="comp-name">Onboarding & intégration</h3>
+        <p class="comp-proof">Coordination du parcours d'intégration et organisation des journées onboarding — Panorama Hospitality Group</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="comp-card reveal">
+        <span class="comp-icon">👥</span>
+        <h3 class="comp-name">Management d'équipe</h3>
+        <p class="comp-proof">Encadrement de 5 collaborateurs en contexte haute intensité — Sodexo Live / JO Paris 2024</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="80"></div></div>
+      </div>
+      <div class="comp-card reveal reveal-delay-1">
+        <span class="comp-icon">⚖️</span>
+        <h3 class="comp-name">Droit social & conformité</h3>
+        <p class="comp-proof">Gestion des autorisations de travail, suivi réglementaire, participation au CEE — SEIH & Imerys</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="74"></div></div>
+      </div>
+      <div class="comp-card reveal reveal-delay-2">
+        <span class="comp-icon">✍️</span>
+        <h3 class="comp-name">Communication RH</h3>
+        <p class="comp-proof">Rédaction d'une chronique RH mensuelle, projets de communication interne — Panorama Hospitality Group</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="82"></div></div>
+      </div>
+      <div class="comp-card reveal reveal-delay-3">
+        <span class="comp-icon">🔍</span>
+        <h3 class="comp-name">Analyse organisationnelle</h3>
+        <p class="comp-proof">Optimisation des processus RH, analyse des dynamiques organisationnelles — tout au long du parcours BUT GEA</p>
+        <div class="comp-bar"><div class="comp-bar-fill" data-width="76"></div></div>
+      </div>
+    </div>
+
+    <div class="tools-section reveal">
+      <h3>Outils maîtrisés</h3>
+      <div class="tools-list">
+        <span class="tool-pill">Suite Microsoft Office</span>
+        <span class="tool-pill">Suite Google Workspace</span>
+        <span class="tool-pill">Nibelis (paie)</span>
+        <span class="tool-pill">Skello (plannings)</span>
+        <span class="tool-pill">Monday.com</span>
+        <span class="tool-pill">Indeed</span>
+        <span class="tool-pill">Journal des Palaces</span>
+        <span class="tool-pill">Anglais B2</span>
+        <span class="tool-pill">Allemand A2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── APPRENTISSAGES ─── -->
+<section id="apprentissages">
+  <div class="container">
+    <span class="section-label reveal">Réflexions & apprentissages</span>
+    <h2 class="section-title reveal reveal-delay-1">Ce que le parcours<br><em>m'a appris</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <p class="reveal reveal-delay-2" style="font-size:.88rem;line-height:1.9;color:var(--charcoal);margin-bottom:0">Chaque expérience m'a transformée d'une façon différente. Voici les prises de conscience qui ont le plus façonné ma vision professionnelle.</p>
+
+    <div class="learning-grid">
+      <div class="learning-card success reveal">
+        <span class="learning-type">✦ Réussite formatrice</span>
+        <h3>Manager aux Jeux Olympiques : dépasser ses propres limites</h3>
+        <p>Encadrer une équipe dans un contexte aussi intense que les JO Paris 2024 — avec des flux inédits, des délais impossibles et une pression médiatique — m'a révélé une capacité d'adaptation que je ne soupçonnais pas. J'ai compris que le leadership se construit dans l'adversité, pas dans les conditions idéales.</p>
+      </div>
+      <div class="learning-card challenge reveal reveal-delay-1">
+        <span class="learning-type">◆ Difficulté transformatrice</span>
+        <h3>La conformité juridique : une rigueur qui protège</h3>
+        <p>Au Groupe SEIH, la gestion des autorisations de travail et la conformité réglementaire m'ont confrontée à la complexité du droit social. Les erreurs potentielles y ont des conséquences humaines et légales réelles. Cette prise de conscience a profondément ancré en moi l'exigence de rigueur qui caractérise mon travail.</p>
+      </div>
+      <div class="learning-card insight reveal reveal-delay-2">
+        <span class="learning-type">◈ Prise de conscience</span>
+        <h3>La RH dans l'hospitality : une responsabilité visible</h3>
+        <p>En hôtellerie, un recrutement raté ou une intégration bâclée se voit immédiatement dans la qualité du service. Cette visibilité directe de l'impact RH — que j'ai observée de près chez Panorama — a renforcé ma conviction : je veux exercer dans un secteur où mon travail a une traduction concrète sur l'expérience humaine.</p>
+      </div>
+      <div class="learning-card success reveal">
+        <span class="learning-type">✦ Compétence construite</span>
+        <h3>Du terrain à l'administration : une lecture double</h3>
+        <p>Avoir travaillé en restauration avant de rejoindre des fonctions RH m'a donné une double lecture précieuse. Lorsque je gère un planning ou rédige une fiche de poste, je comprends ce que ça implique concrètement pour le collaborateur. Cette empathie opérationnelle est, je crois, une vraie valeur ajoutée.</p>
+      </div>
+      <div class="learning-card challenge reveal reveal-delay-1">
+        <span class="learning-type">◆ Apprentissage clé</span>
+        <h3>La communication RH : un outil stratégique</h3>
+        <p>Rédiger une chronique RH mensuelle chez Panorama m'a appris que la communication interne est un levier RH à part entière. Expliquer, valoriser, engager par les mots — c'est une compétence que je veux continuer à développer, particulièrement dans un secteur où la culture d'entreprise fait la différence.</p>
+      </div>
+      <div class="learning-card insight reveal reveal-delay-2">
+        <span class="learning-type">◈ Conviction forgée</span>
+        <h3>Mon projet n'est pas une reconversion, c'est une convergence</h3>
+        <p>En retraçant mon parcours, je réalise que chaque étape convergeait, même inconsciemment, vers le même univers : l'hospitality, le service, l'humain. Ce n'est pas une spécialisation choisie par défaut — c'est un projet cohérent, progressivement construit et solidement ancré.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PREUVES & RÉALISATIONS ─── -->
+<section id="preuves">
+  <div class="container">
+    <span class="section-label reveal">Preuves & réalisations</span>
+    <h2 class="section-title reveal reveal-delay-1">Traces concrètes<br><em>d'un parcours réel</em></h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <p class="reveal reveal-delay-2" style="font-size:.82rem;line-height:1.85;color:rgba(255,255,255,.55)">Ces documents et réalisations constituent les preuves tangibles des compétences développées tout au long de mon parcours universitaire et professionnel.</p>
+
+    <div class="preuves-grid">
+      <div class="preuve-card reveal" data-lightbox="preuve sae respire.png">
+        <img src="preuve sae respire.png" alt="SAE Respire" />
+        <div class="preuve-overlay">
+          <span class="preuve-label">SAÉ Universitaire</span>
+          <p class="preuve-title">Projet Respire — Analyse organisationnelle</p>
+        </div>
+      </div>
+      <div class="preuve-card reveal reveal-delay-1" data-lightbox="sae rhotel slide .png">
+        <img src="sae rhotel slide .png" alt="SAE Rhotel" />
+        <div class="preuve-overlay">
+          <span class="preuve-label">SAÉ Universitaire</span>
+          <p class="preuve-title">Projet Rhotel — Secteur Hôtellerie</p>
+        </div>
+      </div>
+      <div class="preuve-card reveal reveal-delay-2" data-lightbox="sae ultra tonic photo 1.png">
+        <img src="sae ultra tonic photo 1.png" alt="SAE Ultra Tonic" />
+        <div class="preuve-overlay">
+          <span class="preuve-label">SAÉ Universitaire</span>
+          <p class="preuve-title">Projet Ultra Tonic — Gestion de projet</p>
+        </div>
+      </div>
+      <div class="preuve-card reveal" data-lightbox="Cyrielle MARFAING - CV ALTERNANCE 2026.pdf">
+        <div class="preuve-no-img">
+          <div class="icon">📄</div>
+          <span class="preuve-label" style="color:var(--gold-lt)">Curriculum Vitae</span>
+          <p class="preuve-title" style="color:rgba(255,255,255,.7)">CV Alternance 2026 — Disponible au téléchargement</p>
+        </div>
+        <div class="preuve-overlay" style="background:none">
+        </div>
+      </div>
+      <div class="preuve-card reveal reveal-delay-1">
+        <div class="preuve-no-img">
+          <div class="icon">🏨</div>
+          <span class="preuve-label" style="color:var(--gold-lt)">Stage · Panorama Hospitality Group</span>
+          <p class="preuve-title" style="color:rgba(255,255,255,.7)">Administration du personnel & paie — Avr.–Août 2026</p>
+        </div>
+      </div>
+      <div class="preuve-card reveal reveal-delay-2">
+        <div class="preuve-no-img">
+          <div class="icon">🏅</div>
+          <span class="preuve-label" style="color:var(--gold-lt)">Expérience · Sodexo Live</span>
+          <p class="preuve-title" style="color:rgba(255,255,255,.7)">Management JO Paris 2024 — Roland Garros</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJET PROFESSIONNEL ─── -->
+<section id="projet">
+  <div class="container">
+    <div class="projet-grid">
+      <div>
+        <span class="section-label reveal">Mon projet professionnel</span>
+        <h2 class="section-title reveal reveal-delay-1">Une trajectoire<br><em>pensée sur le long terme</em></h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <div class="reveal reveal-delay-2">
+          <p>Mon parcours m'a conduite à une certitude : je veux exercer les Ressources Humaines au sein d'organisations de l'hôtellerie, de la restauration ou de l'hospitality premium — là où la qualité du service repose entièrement sur la valorisation du capital humain.</p>
+          <p>Admise en Master Manager du Développement des Ressources Humaines à l'Institut Catholique de Paris pour la rentrée 2026, je recherche une alternance en RH dans ce secteur, sur un rythme de 3 semaines en entreprise / 1 semaine à l'école.</p>
+          <p>Je souhaite y approfondir les enjeux stratégiques RH — gestion des talents, développement des compétences, marque employeur — dans un environnement où l'excellence n'est pas un objectif, mais une culture.</p>
+        </div>
+
+        <div class="projet-ambition reveal reveal-delay-3">
+          <p>« Évoluer vers un rôle RH où je contribue activement à ce que des équipes d'excellence puissent donner le meilleur d'elles-mêmes au service d'une expérience client incomparable. »</p>
+        </div>
+      </div>
+      <div>
+        <div class="reveal reveal-delay-1">
+          <h3 style="font-family:var(--serif);font-size:1.3rem;font-weight:400;color:var(--black);margin-bottom:2rem">Ma frise de trajectoire</h3>
+          <div class="projet-frise">
+            <div class="frise-track">
+              <div class="frise-step">
+                <div class="frise-dot active">🎓</div>
+                <span class="frise-step-label">BUT GEA</span>
+                <span class="frise-step-detail">IUT Paris<br>2023–2026</span>
+              </div>
+              <div class="frise-step">
+                <div class="frise-dot active">🏨</div>
+                <span class="frise-step-label">Expériences</span>
+                <span class="frise-step-detail">Hospitality<br>& terrain</span>
+              </div>
+              <div class="frise-step">
+                <div class="frise-dot" style="border-color:var(--gold-lt)">📚</div>
+                <span class="frise-step-label">Master MDRH</span>
+                <span class="frise-step-detail">ICP Paris<br>2026–2028</span>
+              </div>
+              <div class="frise-step">
+                <div class="frise-dot" style="border-color:var(--sand)">✦</div>
+                <span class="frise-step-label">Carrière RH</span>
+                <span class="frise-step-detail">Hospitality<br>Premium</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2" style="margin-top:3rem">
+          <div class="projet-detail-item">
+            <span class="projet-detail-icon">🎯</span>
+            <div class="projet-detail-body">
+              <h4>Secteurs visés</h4>
+              <p>Hôtellerie de luxe, restauration gastronomique, groupes hospitality (Accor Luxury, Marriott, Four Seasons, Cheval Blanc…)</p>
+            </div>
+          </div>
+          <div class="projet-detail-item">
+            <span class="projet-detail-icon">📍</span>
+            <div class="projet-detail-body">
+              <h4>Localisation</h4>
+              <p>Paris & région parisienne — mobilité envisageable sur certains formats</p>
+            </div>
+          </div>
+          <div class="projet-detail-item">
+            <span class="projet-detail-icon">📅</span>
+            <div class="projet-detail-body">
+              <h4>Disponibilité</h4>
+              <p>Alternance à partir de septembre 2026 · Rythme 3 semaines entreprise / 1 semaine école · Durée 2 ans</p>
+            </div>
+          </div>
+          <div class="projet-detail-item">
+            <span class="projet-detail-icon">🌍</span>
+            <div class="projet-detail-body">
+              <h4>Langues</h4>
+              <p>Anglais courant (B2) · Allemand intermédiaire (A2)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="container">
+    <span class="section-label reveal">Contact</span>
+    <h2 class="section-title reveal reveal-delay-1">Construisons<br><em>quelque chose ensemble</em></h2>
+    <p class="contact-tagline reveal reveal-delay-2">Je suis à la recherche d'une alternance RH dans l'hospitality premium à partir de septembre 2026. N'hésitez pas à me contacter.</p>
+
+    <div class="contact-items reveal reveal-delay-2">
+      <div class="contact-item">
+        <span class="contact-item-label">Email</span>
+        <a href="mailto:cyrielle.marfaing@orange.fr" class="contact-item-value">cyrielle.marfaing@orange.fr</a>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <span class="contact-item-label">Téléphone</span>
+        <a href="tel:+33649431685" class="contact-item-value">06 49 43 16 85</a>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <span class="contact-item-label">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/cyrielle-marfaing-9a6a4b333" target="_blank" rel="noopener" class="contact-item-value">Cyrielle Marfaing</a>
+      </div>
+      <div class="contact-divider"></div>
+      <div class="contact-item">
+        <span class="contact-item-label">Localisation</span>
+        <span class="contact-item-value" style="cursor:default">Rueil-Malmaison · Paris</span>
+      </div>
+    </div>
+
+    <div class="contact-cta reveal reveal-delay-3">
+      <a href="mailto:cyrielle.marfaing@orange.fr" class="btn btn-gold">Envoyer un message</a>
+      <a href="Cyrielle MARFAING - CV ALTERNANCE 2026.pdf" download class="btn btn-outline-white">Télécharger le CV</a>
+      <a href="https://www.linkedin.com/in/cyrielle-marfaing-9a6a4b333" target="_blank" rel="noopener" class="btn btn-outline-white">Voir LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container footer-inner">
+    <span class="footer-name">Cyrielle Marfaing</span>
+    <span class="footer-copy">© 2026 · RH & Hospitality Premium · Tous droits réservés</span>
+  </div>
+</footer>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">✕</span>
+  <img src="" alt="" id="lightboxImg" />
+</div>
+
+<script>
+/* ── Reveal on scroll ── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => io.observe(el));
+
+/* ── Nav scroll ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── Active nav link ── */
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navAs.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}, { passive: true });
+
+/* ── Mobile burger ── */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ── Comp bar animation ── */
+const barFills = document.querySelectorAll('.comp-bar-fill');
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.width + '%';
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+barFills.forEach(b => barObs.observe(b));
+
+/* ── Lightbox ── */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.preuve-card[data-lightbox]').forEach(card => {
+  card.addEventListener('click', () => {
+    const src = card.dataset.lightbox;
+    if (src.endsWith('.pdf')) { window.open(src); return; }
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+/* ── Hero reveal on load ── */
+document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+  setTimeout(() => el.classList.add('visible'), 300 + i * 150);
+});
+</script>
+</body>
+</html>
